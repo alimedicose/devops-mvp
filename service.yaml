@@ -1,0 +1,11 @@
+apiVersion: v1
+kind: Service
+metadata:
+  name: mvp-app
+  namespace: mvp
+  labels: {app: mvp-app}
+spec:
+  type: NodePort          # use LoadBalancer on cloud, or rely on the Ingress
+  selector: {app: mvp-app}
+  ports:
+    - {name: http, port: 80, targetPort: http, nodePort: 30080}

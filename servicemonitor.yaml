@@ -1,0 +1,11 @@
+apiVersion: monitoring.coreos.com/v1
+kind: ServiceMonitor
+metadata:
+  name: mvp-app
+  namespace: mvp
+  labels: {release: monitoring}
+spec:
+  selector:
+    matchLabels: {app: mvp-app}
+  endpoints:
+    - {port: http, path: /metrics, interval: 15s}

@@ -1,0 +1,18 @@
+apiVersion: monitoring.coreos.com/v1
+kind: PrometheusRule
+metadata:
+  name: mvp-alerts
+  namespace: mvp
+  labels: {release: monitoring}
+spec:
+  groups:
+    - name: mvp.rules
+      rules:
+        - alert: HighErrorRate
+          expr: |
+            sum(rate(http_requests_total{status=~"5.."}[2m]))
+              / sum(rate(http_requests_total[2m])) > 0.05
+          for: 2m
+          labels: {severity: critical}
+          annotations:
+            summary: "5xx error rate above 5% for 2 minutes"

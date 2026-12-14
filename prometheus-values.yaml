@@ -1,0 +1,16 @@
+# Helm values for kube-prometheus-stack (Prometheus + Grafana + node-exporter)
+grafana:
+  adminPassword: change-me-please
+  additionalDataSources:
+    - name: Loki
+      uid: loki
+      type: loki
+      url: http://loki:3100
+      access: proxy
+prometheus:
+  prometheusSpec:
+    serviceMonitorSelectorNilUsesHelmValues: false
+    ruleSelectorNilUsesHelmValues: false
+    retention: 3d
+    resources:
+      requests: {cpu: 100m, memory: 400Mi}
